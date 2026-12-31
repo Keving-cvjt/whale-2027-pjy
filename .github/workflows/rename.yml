@@ -1,0 +1,10 @@
+name: rename
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git config user.name bot; git config user.email bot@github.com; mv "一起跨年-彭娟瑶.html" index.html; git add -A; git commit -m "Rename to index.html"; git push
